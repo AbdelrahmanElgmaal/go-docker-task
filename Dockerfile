@@ -1,13 +1,13 @@
 # Use official Go image
 FROM golang:1.21-alpine
 
-# Set working directory
 WORKDIR /app
 
-# Copy source code
 COPY . .
 
-# Build the Go app
+# Create a Go module (since we don't have go.mod locally)
+RUN go mod init go-docker-task && go mod tidy
+
 RUN go build -o main .
 
 # Expose port 8080
